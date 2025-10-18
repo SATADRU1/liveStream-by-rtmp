@@ -1,0 +1,51 @@
+services:
+  # Nuxt.js application
+  nuxt-app:
+    build:
+      context: .
+      target: runner
+    container_name: nuxt-app
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - NUXT_HOST=0.0.0.0
+      - PORT=3000
+    ports:
+      - 3000:3000
+    healthcheck:
+      test: ["CMD", "node", ".output/server/index.mjs", "health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - app-network
+
+  # Nginx reverse proxy with RTMP
+  nginx:
+    image: tiangolo/nginx-rtmp:latest
+    container_name: nginx-rtmp
+    restart: on-failure:3
+    ports:
+      - "80:80"
+      - "1935:1935"  # RTMP port
+      # Uncomment the following lines when SSL is configured
+      # - "443:443"
+    volumes:
+      - hls_data:/var/www/html/hls
+      - dash_data:/var/www/html/dash
+      - recordings_data:/var/www/html/recordings
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - nuxt-app
+    networks:
+      - app-network
+
+volumes:
+  hls_data:
+  dash_data:
+  recordings_data:
+
+networks:
+  app-network:
+    driver: bridge

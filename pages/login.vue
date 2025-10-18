@@ -1,0 +1,117 @@
+<template>
+  <div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+      <div>
+        <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          Sign in to your account
+        </h2>
+      </div>
+      <form class="mt-8 space-y-6" @submit.prevent="handleLogin">
+        <div class="rounded-md shadow-sm -space-y-px">
+          <div>
+            <label for="email-address" class="sr-only">Email address</label>
+            <input
+              id="email-address"
+              v-model="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-brand focus:border-brand focus:z-10 sm:text-sm"
+              placeholder="Email address"
+            >
+          </div>
+          <div>
+            <label for="password" class="sr-only">Password</label>
+            <input
+              id="password"
+              v-model="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-brand focus:border-brand focus:z-10 sm:text-sm"
+              placeholder="Password"
+            >
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <input
+              id="remember-me"
+              name="remember-me"
+              type="checkbox"
+              class="h-4 w-4 text-brand focus:ring-brand border-gray-300 rounded"
+            >
+            <label for="remember-me" class="ml-2 block text-sm text-gray-900">
+              Remember me
+            </label>
+          </div>
+
+          <div class="text-sm">
+            <a href="#" class="font-medium text-brand hover:text-brand-dark">
+              Forgot your password?
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-brand hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand"
+          >
+            Sign in
+          </button>
+        </div>
+      </form>
+      <div class="text-center">
+        <p class="text-sm text-gray-600">
+          Don't have an account? 
+          <NuxtLink to="/register" class="font-medium text-brand hover:text-brand-dark">
+            Sign up
+          </NuxtLink>
+        </p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const email = ref('')
+const password = ref('')
+const router = useRouter()
+
+const handleLogin = async () => {
+  try {
+    // TODO: Implement actual authentication logic here
+    console.log('Logging in with:', { email: email.value })
+    
+    // Example: Call your authentication API
+    // const { data, error } = await useFetch('/api/auth/login', {
+    //   method: 'POST',
+    //   body: {
+    //     email: email.value,
+    //     password: password.value
+    //   }
+    // })
+    
+    // if (error.value) throw error.value
+    
+    // Redirect to home or dashboard after successful login
+    await router.push('/')
+  } catch (error) {
+    console.error('Login failed:', error)
+    // TODO: Show error message to user
+  }
+}
+
+// Set page metadata
+definePageMeta({
+  layout: 'default',
+  auth: false
+})
+</script>
