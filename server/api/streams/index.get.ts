@@ -1,4 +1,4 @@
-import type { LiveStream } from '~/types'
+import type { LiveStream } from '../../../types'
 
 // In-memory storage for demo purposes
 // In production, this would be replaced with a database

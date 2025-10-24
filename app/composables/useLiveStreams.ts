@@ -1,4 +1,4 @@
-import type { LiveStream } from '~/types'
+import type { LiveStream } from '../../types'
 
 let es: EventSource | null = null
 

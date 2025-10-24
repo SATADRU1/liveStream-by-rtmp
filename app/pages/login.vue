@@ -109,9 +109,5 @@ const handleLogin = async () => {
   }
 }
 
-// Set page metadata
-definePageMeta({
-  layout: 'default',
-  auth: false
-})
+// Page metadata is handled by Nuxt 4 automatically
 </script>

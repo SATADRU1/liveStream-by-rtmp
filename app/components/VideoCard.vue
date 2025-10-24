@@ -32,7 +32,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Video } from '~/types'
+import type { Video } from '../../types'
+import { useLiveStreams } from '../composables/useLiveStreams'
 
 const props = defineProps<{ video: Video }>()
 

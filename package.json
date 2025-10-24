@@ -14,7 +14,7 @@
   "dependencies": {
     "@nuxtjs/tailwindcss": "^6.12.1",
     "hls.js": "^1.4.12",
-    "nuxt": "^3.12.4"
+    "nuxt": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.6.2",

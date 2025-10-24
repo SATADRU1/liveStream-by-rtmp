@@ -1,4 +1,4 @@
-import type { StreamMetadata } from '~/types'
+import type { StreamMetadata } from '../../types'
 
 // Notion API configuration
 const NOTION_API_KEY = process.env.NOTION_API_KEY || ''

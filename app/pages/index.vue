@@ -29,7 +29,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Video } from '~/types'
+import type { Video } from '../../types'
+import { useLiveStreams } from '../composables/useLiveStreams'
 
 // Fetch videos and live streams
 const { data } = await useFetch<Video[]>('/api/videos')

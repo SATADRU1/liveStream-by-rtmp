@@ -1,5 +1,5 @@
-import type { StreamMetadata } from '~/types'
-import { updateStreamInNotion } from '~/server/utils/notion'
+import type { StreamMetadata } from '../../../types'
+import { updateStreamInNotion } from '../../utils/notion'
 
 // In-memory storage for active streams
 const activeStreams = new Map<string, StreamMetadata>()

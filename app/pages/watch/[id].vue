@@ -42,11 +42,12 @@
 </template>
 
 <script setup lang="ts">
-import type { Video } from '~/types'
-import VideoPlayer from '~/components/VideoPlayer.vue'
-import LiveStreamPlayer from '~/components/LiveStreamPlayer.vue'
-import CommentSection from '~/components/CommentSection.vue'
-import VideoCard from '~/components/VideoCard.vue'
+import type { Video } from '../../../types'
+import VideoPlayer from '../../components/VideoPlayer.vue'
+import LiveStreamPlayer from '../../components/LiveStreamPlayer.vue'
+import CommentSection from '../../components/CommentSection.vue'
+import VideoCard from '../../components/VideoCard.vue'
+import { useLiveStreams } from '../../composables/useLiveStreams'
 
 const route = useRoute()
 const id = route.params.id as string
